@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mikropolis</title>
+<meta name="description" content="In deinem Bauch wohnt eine Stadt. Iss bunt, sie blüht auf.">
+<meta name="apple-itunes-app" content="app-id=6838776006">
+<meta property="og:title" content="Mikropolis">
+<meta property="og:description" content="In deinem Bauch wohnt eine Stadt. Iss bunt, sie blüht auf.">
+<meta property="og:image" content="https://raoulsstamm-afk.github.io/mikropolis-legal/app-icon.png">
+<link rel="icon" href="app-icon.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    background: linear-gradient(180deg, #FFF8EE, #DCEBD9 70%, #C9E2C4);
+    color: #4E4036; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; padding: 32px 20px; text-align: center;
+  }
+  .box { max-width: 380px; width: 100%; }
+  .app-icon {
+    width: 96px; height: 96px; margin: 0 auto 18px; display: block;
+    border-radius: 22px; box-shadow: 0 10px 26px rgba(78,64,54,0.22);
+  }
+  h1 { font-size: 28px; color: #3B2F27; margin-bottom: 8px; }
+  p  { font-size: 15px; color: rgba(78,64,54,0.82); margin-bottom: 24px; line-height: 1.5; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin: 10px 0; background: #5F9B5A; color: #fff;
+    padding: 18px 22px; border-radius: 16px; text-decoration: none;
+    font-weight: 800; font-size: 17px; box-shadow: 0 5px 0 #477A43;
+    border: 0; width: 100%; cursor: pointer; font-family: inherit;
+  }
+  .btn.alt { background: #fff; color: #3B2F27; box-shadow: 0 5px 0 #C9D9C5; }
+  .steps {
+    background: #fff; border-radius: 16px; padding: 16px; margin: 14px 0 4px;
+    text-align: left; box-shadow: 0 4px 16px rgba(78,64,54,0.10);
+  }
+  .steps h2 { font-size: 16px; margin-bottom: 10px; color: #3B2F27; }
+  .step { display: flex; gap: 12px; align-items: flex-start; margin: 12px 0; }
+  .num {
+    flex: 0 0 28px; height: 28px; border-radius: 14px; background: #A3DABB;
+    color: #3B2A57; font-weight: 800; display: flex; align-items: center; justify-content: center;
+  }
+  .step div { font-size: 14px; line-height: 1.5; }
+  .step a {
+    display: inline-block; margin-top: 6px; background: #5F9B5A; color: #fff;
+    padding: 10px 14px; border-radius: 12px; text-decoration: none; font-weight: 700;
+  }
+  .hint {
+    background: #fff; border: 2px solid #5F9B5A; border-radius: 12px;
+    padding: 14px 16px; margin-bottom: 18px; font-size: 13px;
+    line-height: 1.55; text-align: left;
+  }
+  .hint strong { color: #477A43; }
+  .hidden { display: none !important; }
+  .small { font-size: 12px; color: rgba(78,64,54,0.65); margin-top: 26px; line-height: 1.6; }
+  .small a { color: inherit; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <img src="app-icon.png" alt="Mikropolis" class="app-icon">
+    <h1>Mikropolis</h1>
+    <p>In deinem Bauch wohnt eine Stadt. Iss bunt, sie blüht auf.</p>
+
+    <div id="inapp-hint" class="hint hidden">
+      <strong>Hinweis:</strong> Du bist gerade in einem In-App-Browser.
+      Falls ein Knopf nicht klappt: tippe oben rechts auf die drei Punkte
+      und wähle <strong>„Im Browser öffnen"</strong>.
+    </div>
+
+    <a class="btn" id="ios-btn" href="https://apps.apple.com/de/app/id6838776006" onclick="return openIOS()">iPhone: Im App Store laden</a>
+    <button class="btn alt" id="android-btn" onclick="zeigeAndroid()">Android: Jetzt Tester werden</button>
+
+    <div id="android-steps" class="steps hidden">
+      <h2>So testest du Mikropolis auf Android</h2>
+      <div class="step"><span class="num">1</span><div>Tritt der Testgruppe bei, mit dem Google-Konto von deinem Handy.<br>
+        <a href="https://groups.google.com/g/mikropolis-tester" target="_blank" rel="noopener">Testgruppe beitreten</a></div></div>
+      <div class="step"><span class="num">2</span><div>Tippe danach hier und dann auf „Tester werden".<br>
+        <a href="https://play.google.com/apps/testing/com.raoulstamm.darmstadtapp" target="_blank" rel="noopener">Tester werden</a></div></div>
+      <div class="step"><span class="num">3</span><div>Fertig. Jetzt kannst du Mikropolis im Play Store laden.<br>
+        <a href="https://play.google.com/store/apps/details?id=com.raoulstamm.darmstadtapp" target="_blank" rel="noopener">Im Play Store öffnen</a></div></div>
+    </div>
+
+    <p class="small">
+      Fragen? Schreib uns an <a href="mailto:aurorealis.apps@gmail.com">aurorealis.apps@gmail.com</a><br>
+      <a href="support.html">Support</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
+    </p>
+  </div>
+
+  <script>
+    var APP_STORE_ID = '6838776006';
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+    var isAndroid = /android/i.test(ua);
+    var isInApp = /BytedanceWebview|TikTok|musical_ly|Bytedance|Instagram|FBAN|FBAV/i.test(ua);
+    var IOS_SCHEME = 'itms-apps://itunes.apple.com/de/app/id' + APP_STORE_ID;
+    var IOS_HTTPS  = 'https://apps.apple.com/de/app/id' + APP_STORE_ID;
+
+    function openIOS() {
+      if (!isIOS) { window.location.href = IOS_HTTPS; return false; }
+      window.location.href = IOS_SCHEME;
+      setTimeout(function () { window.location.href = IOS_HTTPS; }, 1500);
+      return false;
+    }
+    function zeigeAndroid() {
+      document.getElementById('android-steps').classList.remove('hidden');
+      document.getElementById('android-btn').classList.add('hidden');
+    }
+
+    if (isIOS) document.getElementById('android-btn').classList.add('hidden');
+    if (isAndroid) zeigeAndroid();
+    if (isInApp) document.getElementById('inapp-hint').classList.remove('hidden');
+    if (!isInApp && isIOS) setTimeout(openIOS, 350);
+  </script>
+</body>
+</html>
